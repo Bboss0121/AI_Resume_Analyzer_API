@@ -2,7 +2,8 @@ from datetime import datetime, timedelta
 from jose import JWTError, jwt
 import bcrypt
 
-SECRET_KEY = "super-secret-key-change-me"
+import os
+SECRET_KEY = os.environ.get("SECRET_KEY", "dev-only-change-me")
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 30
 
